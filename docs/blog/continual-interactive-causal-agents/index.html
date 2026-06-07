@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Continual, interactive, causal agents · ❤️ 4 ∀.ai</title>
+  <meta name="description" content="Modern languagemodel agents are usually built by stacking separate training regimes: pretraining, midtraining, supervised finetuning, preference modeling, rejection sampling, reinforcement learning, reasoningspecific tu…">
+  <meta property="og:title" content="Continual, interactive, causal agents · ❤️ 4 ∀.ai">
+  <meta property="og:description" content="Modern languagemodel agents are usually built by stacking separate training regimes: pretraining, midtraining, supervised finetuning, preference modeling, rejection sampling, reinforcement learning, reasoningspecific tu…">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://love4all.ai">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="alternate" type="application/rss+xml" title="❤️ 4 ∀.ai" href="/feed.xml">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Home">
+      <span class="brand-mark">♥</span>
+      <span>❤️ 4 ∀.ai</span>
+    </a>
+    <nav aria-label="Main navigation"><a href="/blog/">Entries</a></nav>
+  </header>
+  <main>
+<article class="article">
+  <a class="text-link" href="/blog/">← Back to entries</a>
+  <h1>Continual, interactive, causal agents</h1>
+  <div class="resource-links"><a class="button" href="/files/continual-interactive-causal-agents.pdf">Read PDF</a><a class="button" href="/files/continual-interactive-causal-agents.ipynb" download>Download notebook</a><a class="button" href="/files/continual-interactive-causal-agents.tex" download>Download TeX source</a></div>
+  <div class="article-body"><p>Modern language-model agents are usually built by stacking separate training regimes:
+pretraining, mid-training, supervised fine-tuning, preference modeling, rejection sampling,
+reinforcement learning, reasoning-specific tuning, self-distillation, and deployment-time patches.
+This is intelligence by design and engineering, as opposed to emergent intelligence.
+The multi-stage recipe is a research local minimum, and while it has produced powerful systems, it has no single semantics for an interaction transcript: User messages, tool outputs, demonstrations, model actions, verifier
+judgements, and corrections are often treated as if they were the same kind of evidence. This
+paper studies a simpler alternative: a continual, causal interaction stream. The central rule is
+that world-written tokens are evidence, whereas self-written agent tokens are interventions. In
+LLM fine-tuning this rule becomes a loss mask: keep the agent&rsquo;s own attempts in the context, but
+remove them from the supervised target. In a small, reproducible STEM reasoning experiment,
+this interventional stream agent reaches held-out solve accuracy, which is comparable to that of 
+ReST, GRPO, and SFT with oracle corrections. The result is not a claim of benchmark dominance. It is a
+proof of viability for a single continual learning agent that can use interaction, causality, feedback, and
+corrections to achieve purposeful and useful behaviour.</p></div>
+</article>
+</main>
+  <footer class="site-footer">
+    <p>© 2026 Love4All.ai.</p>
+  </footer>
+</body>
+</html>
