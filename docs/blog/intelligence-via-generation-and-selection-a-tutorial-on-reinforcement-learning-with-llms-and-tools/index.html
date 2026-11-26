@@ -3,27 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Intelligence via generation and selection: A tutorial on reinforcement learning with LLMs and tools · ❤️ 4 ∀.ai</title>
+  <title>Intelligence via generation and selection: A tutorial on reinforcement learning with LLMs and tools · ❤️ ∀ .ai</title>
   <meta name="description" content="The central theme of this note is that intelligent systems become powerful when they can both generate candidate behaviours and select among them. Supervised learning corresponds to the most trivial form of imitation: m…">
-  <meta property="og:title" content="Intelligence via generation and selection: A tutorial on reinforcement learning with LLMs and tools · ❤️ 4 ∀.ai">
+  <meta property="og:title" content="Intelligence via generation and selection: A tutorial on reinforcement learning with LLMs and tools · ❤️ ∀ .ai">
   <meta property="og:description" content="The central theme of this note is that intelligent systems become powerful when they can both generate candidate behaviours and select among them. Supervised learning corresponds to the most trivial form of imitation: m…">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://love4all.ai">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://love4all.ai/blog/intelligence-via-generation-and-selection-a-tutorial-on-reinforcement-learning-with-llms-and-tools/">
+  <meta property="og:site_name" content="❤️ ∀ .ai">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:creator" content="@NandoDF">
+  <meta name="author" content="Nando de Freitas">
+  <link rel="canonical" href="https://love4all.ai/blog/intelligence-via-generation-and-selection-a-tutorial-on-reinforcement-learning-with-llms-and-tools/">
   <link rel="stylesheet" href="/assets/styles.css">
-  <link rel="alternate" type="application/rss+xml" title="❤️ 4 ∀.ai" href="/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="❤️ ∀ .ai" href="/feed.xml">
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="/" aria-label="Home">
       <span class="brand-mark">♥</span>
-      <span>❤️ 4 ∀.ai</span>
+      <span>❤️ ∀ .ai</span>
     </a>
-    <nav aria-label="Main navigation"><a href="/blog/">Entries</a></nav>
+    <nav aria-label="Main navigation"><a href="/blog/">Entries</a><a href="/about/">About me</a></nav>
   </header>
   <main>
 <article class="article">
   <a class="text-link" href="/blog/">← Back to entries</a>
   <h1>Intelligence via generation and selection: A tutorial on reinforcement learning with LLMs and tools</h1>
+  <p class="byline">14 May 2026 · <a href="/about/">Nando de Freitas</a> · <a href="https://x.com/NandoDF" rel="me noopener" target="_blank">@NandoDF on X</a></p>
   <div class="resource-links"><a class="button" href="/files/intelligence-via-generation-and-selection-a-tutorial-on-reinforcement-learning-with-llms-and-tools-2.pdf">Read PDF</a><a class="button" href="/files/intelligence-via-generation-and-selection-a-tutorial-on-reinforcement-learning-with-llms-and-tools-2.ipynb" download>Download notebook</a><a class="button" href="/files/intelligence-via-generation-and-selection-a-tutorial-on-reinforcement-learning-with-llms-and-tools.tex" download>Download TeX source</a></div>
   <div class="article-body"><p>The central theme of this note is that intelligent systems become powerful when they can both generate candidate behaviours and select among them. </p>
 <p>Supervised learning corresponds to the most trivial form of imitation: mimicking. It uses maximum likelihood - the way we pretrain and SFT LLMs - to map states of the world, such as text questions, to actions, such as text answers. We call such mappings policies. In supervised learning, the teacher demonstrates what to do, but does not grade. Hence the student is only as good as the demonstrations, and good expert data is expensive.</p>
@@ -37,10 +43,33 @@ The learning signal is not just &ldquo;what action did the teacher take?&rdquo; 
 <p>RL has roots in psychology. In operant conditioning, voluntary behaviours are modified by association with rewards or aversive stimuli: reinforcement increases a behaviour, while punishment or extinction decreases it. B. F. Skinner developed behaviour analysis and used operant conditioning to study how consequences shape future behaviour. I highly recommend reading Skinner&rsquo;s books.</p>
 <p>There is also a deep economic lineage. von Neumann and Morgenstern helped formalise decision theory and expected utility. The von Neumann&ndash;Morgenstern utility theorem says that, under suitable axioms, rational choice under uncertainty can be represented as maximising expected utility. Savage&rsquo;s subjective expected utility framework then made uncertainty personal: the agent combines its own probabilities with its own utility function. Modern RL inherits this optimisation language, replacing utility with reward and expected utility with value or expected return.</p>
 <p>Silver, Singh, Precup, and Sutton&rsquo;s Reward is Enough hypothesis says that intelligence and its associated abilities can be understood as serving reward maximisation. That view is coherent and inspiring, but it assumes that the reward signal is the right selection mechanism. In real systems the desired objective may be hard to specify, and agents may exploit proxy rewards in unintended ways - the classic reward hacking or specification-gaming problem. RL is therefore not just about maximising the reward. It also involves designing models, the environment, learning, coming up with reward models, and much more. I expand on this in the last section of this tutorial, testing the hypothesis in the multi-agent and continual learning settings.</p></div>
+  
+<div class="share" aria-label="Share this entry">
+  <span class="share-label">Share</span>
+  <a class="button secondary" href="https://x.com/intent/post?text=Intelligence%20via%20generation%20and%20selection%3A%20A%20tutorial%20on%20reinforcement%20learning%20with%20LLMs%20and%20tools&amp;url=https%3A%2F%2Flove4all.ai%2Fblog%2Fintelligence-via-generation-and-selection-a-tutorial-on-reinforcement-learning-with-llms-and-tools%2F&amp;via=NandoDF" target="_blank" rel="noopener">X</a>
+  <a class="button secondary" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Flove4all.ai%2Fblog%2Fintelligence-via-generation-and-selection-a-tutorial-on-reinforcement-learning-with-llms-and-tools%2F" target="_blank" rel="noopener">LinkedIn</a>
+  <a class="button secondary" href="https://bsky.app/intent/compose?text=Intelligence%20via%20generation%20and%20selection%3A%20A%20tutorial%20on%20reinforcement%20learning%20with%20LLMs%20and%20tools%20https%3A%2F%2Flove4all.ai%2Fblog%2Fintelligence-via-generation-and-selection-a-tutorial-on-reinforcement-learning-with-llms-and-tools%2F" target="_blank" rel="noopener">Bluesky</a>
+  <a class="button secondary" href="mailto:?subject=Intelligence%20via%20generation%20and%20selection%3A%20A%20tutorial%20on%20reinforcement%20learning%20with%20LLMs%20and%20tools&amp;body=https%3A%2F%2Flove4all.ai%2Fblog%2Fintelligence-via-generation-and-selection-a-tutorial-on-reinforcement-learning-with-llms-and-tools%2F">Email</a>
+  <button class="button secondary" type="button" data-copy="https://love4all.ai/blog/intelligence-via-generation-and-selection-a-tutorial-on-reinforcement-learning-with-llms-and-tools/">Copy link</button>
+</div>
+
 </article>
+
+<script>
+document.querySelectorAll('[data-copy]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    navigator.clipboard.writeText(btn.dataset.copy).then(function () {
+      var label = btn.textContent;
+      btn.textContent = 'Copied';
+      setTimeout(function () { btn.textContent = label; }, 1500);
+    });
+  });
+});
+</script>
+
 </main>
   <footer class="site-footer">
-    <p>© 2026 Love4All.ai.</p>
+    <p>© 2026 Nando de Freitas.</p>
   </footer>
 </body>
 </html>

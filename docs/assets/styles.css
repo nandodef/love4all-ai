@@ -89,6 +89,13 @@ nav a { color: var(--muted); font-weight: 650; }
 }
 .button:hover { text-decoration: none; filter: brightness(.95); }
 .button.secondary { background: transparent; color: var(--accent-2); border-color: var(--line); }
+.byline { color: var(--muted); font-weight: 650; }
+.hero .byline { margin: 18px 0 0; font-size: 1.15rem; }
+.byline a { color: var(--accent); }
+.share { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--line); }
+.share-label { color: var(--muted); font-weight: 800; margin-right: 4px; }
+.share .button { min-height: 38px; padding: 6px 15px; font: inherit; font-weight: 800; cursor: pointer; }
+.share .button:hover { background: #f6e8ee; }
 .resource-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
 .resource-links .button { min-height: 40px; padding: 8px 15px; }
 .single-section { margin: 48px 0; }
