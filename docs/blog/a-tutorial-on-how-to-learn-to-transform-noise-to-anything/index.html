@@ -31,7 +31,20 @@
   <h1>A tutorial on how to learn to transform noise to anything</h1>
   <p class="byline">27 November 2026 · <a href="/about/">Nando de Freitas</a> · <a href="https://x.com/NandoDF" rel="me noopener" target="_blank">@NandoDF on X</a></p>
   <div class="resource-links"><a class="button" href="/files/a-tutorial-on-how-to-learn-to-transform-noise-to-anything.pdf">Read PDF</a><a class="button" href="/files/a-tutorial-on-how-to-learn-to-transform-noise-to-anything.ipynb" download>Download notebook</a><a class="button" href="/files/a-tutorial-on-how-to-learn-to-transform-noise-to-anything.tex" download>Download TeX source</a></div>
-  <div class="article-body"><p>This diffusion and flow matching tutorial now contains the derivations of continuous and discrete diffusion methods for text. It covers continuous diffusion in the simplex and over embeddings. In the discrete case, it derives uniform and masked diffusion. It also has an experiment in Appendix with C comparing diffusion and autoregressive LLMs at laptop scale.</p></div>
+  <div class="article-body"><p>This diffusion and flow matching tutorial now contains the derivations of continuous and discrete diffusion methods for text. It covers continuous diffusion in the simplex and over embeddings. In the discrete case, it derives uniform and masked diffusion. It also has an experiment in Appendix with C comparing diffusion and autoregressive LLMs at laptop scale.</p>
+<p>It is miraculous that we can learn multivariable systems of ordinary differential equations with neural networks that map noise to any type of data.
+<img alt="Diffusion transforms noise into images, music, molecules, video, code and more" src="/images/noise-tutorial/slide4_noise_to_any_data.gif"></p>
+<p>In training, we add noise to an image and learn to predict the clean image. We do this for different amounts of noise and images.
+<img alt="Training: add noise to an image and learn to predict the clean image" src="/images/noise-tutorial/diffusion_training.gif"></p>
+<p>In generation, we apply the same learned Transformer neural network, with the same weights, at every denoising step until we get a clean generation.
+<img alt="Sampling: the same Transformer, with the same weights, applied at every denoising step" src="/images/noise-tutorial/slide5_unrolled_network.gif"></p>
+<p>This can be done for text too. For example in uniform discrete diffusion we move from random tokens to clean English sentences.
+<img alt="Text diffusion refining random tokens into an answer" src="/images/noise-tutorial/slide6_text_diffusion.gif"></p>
+<p>Diffusion moves net parameters from memory to registers per block of tokens, unlike AR that moves them per single token. So it uses less memory bandwidth and uses the GPU compute more effectively (bigger multiplies).</p>
+<p>GPU performance (flops/sec) = memory bandwidth (bytes/sec) * arithmetic intensity (flops/byte).
+<img alt="Autoregressive vs diffusion: compute and memory bandwidth used per token" src="/images/noise-tutorial/ar_vs_diffusion.gif"></p>
+<p>In practice however, no one has ever pretrained a text diffusion model that works better than AR. The best existing text diffusion models start with a pretrained AR model and use distillation, with trillions of tokens, to convert the AR model to a diffusion model.  This is what DiffusionGemma did, and I suspect Mercury too. Pretraining text diffusion models that work as well or better than AR in both quality and latency remains an open problem. There is no proof that this can&rsquo;t be done either. </p>
+<p>In speculative decoding, used to speed up inference, text diffusion variants have been used successfully as drafters, see eg d-flash and d-spark.</p></div>
   
 <div class="share" aria-label="Share this entry">
   <span class="share-label">Share</span>
