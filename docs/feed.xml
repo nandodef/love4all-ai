@@ -34,7 +34,7 @@
   <description>Modern languagemodel agents are usually built by stacking separate training regimes: pretraining, midtraining, supervised finetuning, preference modeling, rejection sampling, reinforcement learning, reasoningspecific tu…</description>
 </item>
 <item>
-  <title>Emergent reward maximization</title>
+  <title>Toward emergent reward maximization</title>
   <link>https://love4all.ai/blog/emergent-reward-maximization/</link>
   <guid>https://love4all.ai/blog/emergent-reward-maximization/</guid>
   <pubDate>Fri, 22 May 2026 00:00:00 +0100</pubDate>
