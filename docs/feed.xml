@@ -6,6 +6,13 @@
   <description>This is a place to discuss research on intelligence, causality, agency, extended minds: tool creation and use, AI safety, and consciousness: awareness and self-models. These are important ideas for understanding our universe and ensuring that AI is safely harnessed.</description>
   
 <item>
+  <title>Reducing the energy cost of AI</title>
+  <link>https://love4all.ai/blog/reducing-the-energy-cost-of-ai/</link>
+  <guid>https://love4all.ai/blog/reducing-the-energy-cost-of-ai/</guid>
+  <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+  <description>A tokenautoregressive language model reads all of its weights from memory for every token it writes, so the speed of large models is limited by memory bandwidth, not by arithmetic. I study models that run a large global…</description>
+</item>
+<item>
   <title>A tutorial on how to learn to transform noise to anything</title>
   <link>https://love4all.ai/blog/a-tutorial-on-how-to-learn-to-transform-noise-to-anything/</link>
   <guid>https://love4all.ai/blog/a-tutorial-on-how-to-learn-to-transform-noise-to-anything/</guid>
