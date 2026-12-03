@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Reducing the energy cost of AI · ❤️ ∀ .ai</title>
-  <meta name="description" content="A tokenautoregressive language model reads all of its weights from memory for every token it writes, so the speed of large models is limited by memory bandwidth, not by arithmetic. I study models that run a large global…">
+  <meta name="description" content="A tokenautoregressive language model reads all of its weights from memory for every token it writes, so the speed of large models is limited by memory bandwidth, not by arithmetic computation. I study models that run a…">
   <meta property="og:title" content="Reducing the energy cost of AI · ❤️ ∀ .ai">
-  <meta property="og:description" content="A tokenautoregressive language model reads all of its weights from memory for every token it writes, so the speed of large models is limited by memory bandwidth, not by arithmetic. I study models that run a large global…">
+  <meta property="og:description" content="A tokenautoregressive language model reads all of its weights from memory for every token it writes, so the speed of large models is limited by memory bandwidth, not by arithmetic computation. I study models that run a…">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://love4all.ai/blog/reducing-the-energy-cost-of-ai/">
   <meta property="og:site_name" content="❤️ ∀ .ai">
@@ -31,9 +31,14 @@
   <h1>Reducing the energy cost of AI</h1>
   <p class="byline">30 November 2026 · <a href="/about/">Nando de Freitas</a> · <a href="https://x.com/NandoDF" rel="me noopener" target="_blank">@NandoDF on X</a></p>
   <div class="resource-links"><a class="button" href="/files/reducing-the-energy-cost-of-ai.pdf">Read PDF</a><a class="button" href="/files/reducing-the-energy-cost-of-ai.ipynb" download>Download notebook</a><a class="button" href="/files/reducing-the-energy-cost-of-ai.tex" download>Download TeX source</a></div>
-  <div class="article-body"><p>A token-autoregressive language model reads all of its weights from memory for every token it writes, so the speed of large models is limited by memory bandwidth, not by arithmetic. I study models that run a large global transformer once per block of tokens and leave the individual tokens to a small local transformer as in the following gif:</p>
+  <div class="article-body"><p>A token-autoregressive language model reads all of its weights from memory for every token it writes, so the speed of large models is limited by memory bandwidth, not by arithmetic computation. I study models that run a large global transformer once per block of tokens and leave the individual tokens to a small local transformer as in the following gif:</p>
 <p><img alt="hierarchical autoregressive transformer (HART)" src="/images/hart/global_local.gif"></p>
-<p>I present a tutorial on residual vector quantization, and use it to introduce Quar1 and Quark, which summarize completed blocks with residual quantization. I also introduce HART, an end-to-end trained hierarchical autoregressive transfomer, which drops the quantizer and feeds text tokens to the global path directly. I compare them with autoregressive models and with Next-Concept Modeling (NCM), which predicts residual codes in parallel. </p>
+<p>I present a tutorial on residual vector quantization, and use it to introduce Quar1 and Quark, which summarize completed blocks with residual quantization. I also introduce HART, an end-to-end trained hierarchical autoregressive transfomer, which drops the quantizer and feeds text tokens to the global path directly. </p>
+<p>The new methods are far more energy efficient. The following plot shows energy per generated token by size of a 3.6B parameter transformer network, on a log scale. The new methods can reduce energy spenditure by 10x</p>
+<p><img alt="Energy gain of QUARK, NCM and HART wrt auto-regressive transformer" src="/images/hart/energy"></p>
+<p>The hierarchical transformers are much faster at different batch sizes. The following plots shows speed relative to AR with the same large network:</p>
+<p><img alt="Energy gain of QUARK, NCM and HART wrt auto-regressive transformer" src="/images/hart/speed"></p>
+<p>In this tutorial, I also compare Quar1, Quark and Hart with with Next-Concept Modeling (NCM), which predicts residual codes in parallel. I derive NCM from scratch using the same notation as for the other methods. At a high-level, NCM works as follows:</p>
 <p><img alt="Next Concept Modelling (NCM)" src="/images/hart/ncm.gif"></p>
 <p>NCM does block computation and in this sense it is closer to text diffusion methods like DiffusionGemma. It can be run in auto-regressive manner over blocks to reduce the memory-bandwidth and increase arithmetic intensity as the following picture illustrates:</p>
 <p><img alt="Block inference for LLMs" src="/images/hart/autoregressive_vs_block.gif"></p>
