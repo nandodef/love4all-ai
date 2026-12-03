@@ -35,9 +35,9 @@
 <p><img alt="hierarchical autoregressive transformer (HART)" src="/images/hart/global_local.gif"></p>
 <p>I present a tutorial on residual vector quantization, and use it to introduce Quar1 and Quark, which summarize completed blocks with residual quantization. I also introduce HART, an end-to-end trained hierarchical autoregressive transfomer, which drops the quantizer and feeds text tokens to the global path directly. </p>
 <p>The new methods are far more energy efficient. The following plot shows energy per generated token by size of a 3.6B parameter transformer network, on a log scale. The new methods can reduce energy spenditure by 10x</p>
-<p><img alt="Energy gain of QUARK, NCM and HART wrt auto-regressive transformer" src="/images/hart/energy"></p>
+<p><img alt="Energy gain of QUARK, NCM and HART wrt auto-regressive transformer" src="/images/hart/energy.png"></p>
 <p>The hierarchical transformers are much faster at different batch sizes. The following plots shows speed relative to AR with the same large network:</p>
-<p><img alt="Energy gain of QUARK, NCM and HART wrt auto-regressive transformer" src="/images/hart/speed"></p>
+<p><img alt="Energy gain of QUARK, NCM and HART wrt auto-regressive transformer" src="/images/hart/speed.png"></p>
 <p>In this tutorial, I also compare Quar1, Quark and Hart with with Next-Concept Modeling (NCM), which predicts residual codes in parallel. I derive NCM from scratch using the same notation as for the other methods. At a high-level, NCM works as follows:</p>
 <p><img alt="Next Concept Modelling (NCM)" src="/images/hart/ncm.gif"></p>
 <p>NCM does block computation and in this sense it is closer to text diffusion methods like DiffusionGemma. It can be run in auto-regressive manner over blocks to reduce the memory-bandwidth and increase arithmetic intensity as the following picture illustrates:</p>
